@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf1fc">
+  <meta name="description" content="Bandingkan produksi listrik dan bauran pembangkit di lima negara Asia Tenggara dari 2000 sampai 2023.">
+  <title>Produksi Listrik Asia Tenggara</title>
+  <link rel="preload" href="assets/fonts/BigShoulders-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="vendor/chart.umd.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#utama">Lewati ke konten</a>
+  <header class="masthead">
+    <div class="wrap mast">
+      <a href="./" class="brand">Produksi Listrik</a>
+      <nav aria-label="Navigasi halaman">
+        <a href="#tren">Tren</a><a href="#perbandingan">Perbandingan</a><a href="#metode">Sumber</a>
+      </nav>
+    </div>
+  </header>
+  <main id="utama" tabindex="-1">
+    <div class="overview">
+      <div class="wrap">
+        <div class="intro">
+          <div class="cover-title"><h1>Produksi Listrik<br>Asia Tenggara</h1>
+          <p>Bandingkan lima negara dan lihat bagaimana sumber pembangkitnya berubah dari 2000 hingga 2023.</p></div>
+          <fieldset><legend>Filter data</legend>
+            <label for="country">Negara fokus</label><select id="country" name="country" disabled></select>
+            <label for="year">Tahun pengamatan</label><select id="year" name="year" disabled></select>
+          </fieldset>
+        </div>
+        <p id="status" role="status">Memuat data listrik…</p>
+        <noscript><p>Aktifkan JavaScript untuk menampilkan grafik dan data.</p></noscript>
+        <section class="trend" id="tren" aria-labelledby="trend-title" hidden>
+          <div class="trend-copy">
+            <h2 id="trend-title">Tren produksi tahunan</h2>
+            <p id="trend-note"></p>
+            <ul class="legend trend-legend" aria-label="Legenda grafik tren">
+              <li><i class="fossil"></i>Fosil</li><li><i class="renewable"></i>Terbarukan</li>
+            </ul>
+          </div>
+          <div class="reading"><strong id="total" class="total"></strong><p id="total-label"></p></div>
+          <div class="plot line-plot"><canvas id="line" role="img" aria-label="Grafik garis produksi listrik. Nilai tersedia di tabel data."></canvas></div>
+        </section>
+      </div>
+    </div>
+    <div class="wrap report" id="analysis" hidden>
+      <section id="perbandingan" aria-labelledby="compare-title">
+        <h2 id="compare-title">Perbandingan tahun <span id="selected-year"></span></h2>
+        <div class="comparison">
+          <section aria-labelledby="bar-title">
+            <h3 id="bar-title">Produksi listrik per negara</h3>
+            <p class="muted">Total produksi dalam terawatt-jam (TWh).</p>
+            <div class="plot bar-plot"><canvas id="bar" role="img" aria-label="Grafik batang total produksi per negara. Nilai tersedia di tabel data."></canvas></div>
+          </section>
+          <section class="mix" aria-labelledby="pie-title">
+            <h3 id="pie-title">Bauran listrik <span id="mix-country"></span></h3>
+            <p class="muted">Porsi pembangkitan fosil dan terbarukan.</p>
+            <div class="mix-content">
+              <div class="plot pie-plot"><canvas id="pie" role="img" aria-label="Diagram lingkaran bauran listrik. Nilai tersedia di legenda."></canvas></div>
+              <ul class="legend mix-legend" id="mix-values"></ul>
+            </div>
+          </section>
+        </div>
+      </section>
+      <details id="data-table">
+        <summary>Lihat tabel dan unduh data</summary>
+        <p><a href="data/electricity.csv" download>Unduh CSV lengkap</a></p>
+        <label for="table-scope">Isi tabel</label>
+        <select id="table-scope" name="table-scope"><option value="comparison">Lima negara pada tahun terpilih</option><option value="trend">Riwayat negara fokus</option></select>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Tabel produksi listrik">
+          <table><caption id="table-caption"></caption><thead><tr><th scope="col">Negara</th><th scope="col">Tahun</th><th scope="col">Fosil (TWh)</th><th scope="col">Terbarukan (TWh)</th><th scope="col">Total (TWh)</th></tr></thead><tbody id="table-body"></tbody></table>
+        </div>
+      </details>
+    </div>
+    <footer id="metode">
+      <div class="wrap foot">
+        <div><h2>Sumber dan cakupan</h2><p>Snapshot 2000–2023 mencakup Indonesia, Malaysia, Filipina, Thailand, dan Vietnam. Total dihitung dari produksi fosil, terbarukan, dan nuklir. Produksi nuklir tercatat nol di seluruh cakupan.</p><a href="https://github.com/owid/energy-data">Our World in Data · Energy Dataset</a></div>
+        <p class="credit">Galih Crismaningtyas<br>2311102085</p>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
