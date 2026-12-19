@@ -33,12 +33,3 @@ Dari direktori proyek, jalankan:
     python -m http.server 8000
 
 Buka http://localhost:8000. Dataset dan Chart.js disertakan secara lokal. Lisensi Chart.js ada di folder vendor.
-
-## Publikasi GitHub dan Vercel
-
-1. Buat repository publik di akun pengumpulan Galih. Unggah isi folder proyek agar index.html berada di root repository. Jika memakai repository induk, sertakan folder lengkap proyek.
-2. Impor repository tersebut sebagai proyek baru di Vercel. Pilih preset **Other**. Gunakan Root Directory . untuk repository tersendiri, atau Joki/GalihCrismaningtyas_2311102085 jika memakai repository induk. File vercel.json sudah mengatur situs statis tanpa proses build atau install.
-3. Setelah status **Ready**, buka domain produksi melalui jendela privat dan smartphone. Periksa grafik, filter, tabel, dan unduhan CSV.
-4. Isi link GitHub dan Vercel di bagian pengumpulan. Gunakan screenshot dari URL produksi jika diminta sebagai bukti deployment.
-
-[Panduan konfigurasi build Vercel](https://vercel.com/docs/builds/configure-a-build).
