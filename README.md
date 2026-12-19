@@ -6,8 +6,8 @@ Dashboard ini membantu pembaca membandingkan produksi listrik di lima negara Asi
 
 ## Link pengumpulan
 
-- Repository GitHub belum tersedia.
-- URL produksi Vercel belum tersedia.
+- [Repository GitHub](https://github.com/galihcrisma/VisualisasiData-Website)
+- [Dashboard produksi di Vercel](https://visualisasidata-website.vercel.app/)
 - [Screenshot desktop](screenshots/dashboard-desktop.png) dan [screenshot emulasi smartphone](screenshots/dashboard-mobile.png).
 
 ## Sumber dataset
